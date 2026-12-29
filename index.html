@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN"><head>
 <meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#f7f7f3"><meta name="referrer" content="no-referrer"><title>每日叠片 · B2 备用试玩</title>
+<meta name="theme-color" content="#f7f7f3"><meta name="referrer" content="no-referrer"><title>每日叠片 · 自选落点备用试玩</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--ink:#202d37;--muted:#697579;--fine:#dce1df;--teal:#007f80;--mint:#3cc5bc;--rose:#ff8194;--violet:#9e82eb;--size:clamp(350px,min(47vw,57svh),448px)}
@@ -763,6 +763,17 @@ dialog:has(#dailyPanel),dialog:has(#trialReport),dialog:has(.stampList){padding:
  #trialReport .undoRates small{font-size:11px}
  #stepUndo{font-size:12px}
 }
+.finalSpot{pointer-events:none}
+.finalSpot path{fill:#ffd85223;stroke:#9e5600;stroke-width:2.7;stroke-dasharray:5.5 5;stroke-linejoin:round;filter:drop-shadow(0 0 1px white)}
+.finalSpot .halo path{fill:none;stroke:#fffdf0;stroke-width:5;stroke-dasharray:none;filter:none;opacity:.87}
+#gameMain.spotting #note,#labLine.spotting{color:#8c500c;font-weight:590}
+#gameMain.spotting #selected{color:#86500e}
+#game #selected{font-size:12px;letter-spacing:0;white-space:nowrap}
+#game #hint,#labMain #labHint{letter-spacing:0;white-space:nowrap}
+#game #hint[aria-pressed=true],#labMain #labHint[aria-pressed=true]{background:#fff0cb;color:#87500c;box-shadow:inset 0 0 0 1px #eac071}
+#pieces .seenSpot:after,#labTray .seenSpot:after{content:"";position:absolute;top:3px;right:3px;width:9px;height:9px;background:#d1840d;clip-path:polygon(50% 0,64% 36%,100% 50%,64% 64%,50% 100%,36% 64%,0 50%,36% 36%);pointer-events:none}
+#labBoard .gridlines{z-index:3}
+@media(max-width:370px){#game #selected,#labMain #labHint,#game #hint{font-size:11px}}
 
 @supports not (height: 100svh) {
 
@@ -1526,6 +1537,17 @@ dialog:has(#dailyPanel),dialog:has(#trialReport),dialog:has(.stampList){padding:
  #trialReport .undoRates small{font-size:11px}
  #stepUndo{font-size:12px}
 }
+.finalSpot{pointer-events:none}
+.finalSpot path{fill:#ffd85223;stroke:#9e5600;stroke-width:2.7;stroke-dasharray:5.5 5;stroke-linejoin:round;filter:drop-shadow(0 0 1px white)}
+.finalSpot .halo path{fill:none;stroke:#fffdf0;stroke-width:5;stroke-dasharray:none;filter:none;opacity:.87}
+#gameMain.spotting #note,#labLine.spotting{color:#8c500c;font-weight:590}
+#gameMain.spotting #selected{color:#86500e}
+#game #selected{font-size:12px;letter-spacing:0;white-space:nowrap}
+#game #hint,#labMain #labHint{letter-spacing:0;white-space:nowrap}
+#game #hint[aria-pressed=true],#labMain #labHint[aria-pressed=true]{background:#fff0cb;color:#87500c;box-shadow:inset 0 0 0 1px #eac071}
+#pieces .seenSpot:after,#labTray .seenSpot:after{content:"";position:absolute;top:3px;right:3px;width:9px;height:9px;background:#d1840d;clip-path:polygon(50% 0,64% 36%,100% 50%,64% 64%,50% 100%,36% 64%,0 50%,36% 36%);pointer-events:none}
+#labBoard .gridlines{z-index:3}
+@media(max-width:370px){#game #selected,#labMain #labHint,#game #hint{font-size:11px}}
 
 }
 </style></head><body>
@@ -1537,7 +1559,7 @@ dialog:has(#dailyPanel),dialog:has(#trialReport),dialog:has(.stampList){padding:
  </div>
  <div class=intro>
  <div id=title>每日叠片</div>
- <p class=trialLine><button id=trySteps>B2 · 试第 4 关 · 可撤销 3 次</button><span id=stepResume hidden></span></p>
+ <p class=trialLine><button id=trySteps>试自选提示 · 第 6 关仙人掌</button><span id=stepResume hidden></span></p>
  <button id=play></button>
  <button id=dailyEntry><span id=dayDate class=cal></span><span><strong>每日挑战</strong><small id=dayStatus></small></span>
  <svg class="ridge" viewBox="0 0 140 64" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><circle cx="94" cy="25" r="22" fill="#fff9c9"/><circle cx="94" cy="25" r="16" fill="#fffdf2"/><path d="M24 64Q78 20 115 36T180 44V70H24Z" fill="#f5b570"/><path d="M30 66Q85 86 148 19V72Z" fill="#e9895e"/><path d="M59 64Q103 37 149 60V66Z" fill="#a76157"/><path d="M43 14q7 1 9 5 3-5 9-6M65 24q5 0 7 3 3-4 6-4" fill="none" stroke="#955c42" stroke-width="1.6" stroke-linecap="round"/></svg></button>
@@ -1807,7 +1829,14 @@ function squares(el, grid, n = L.n) {
   el.innerHTML = grid.map((c, k) => '<div class="cell c' + c + '" style="width:' + s * 0.92 + "%;height:" + s * 0.92 + "%;left:" + (3 + (k % n + 0.04) * s) + "%;top:" + (3 + (Math.floor(k / n) + 0.04) * s) + '%"></div>').join("");
 }
 function outline(i, a, hint) {
-  const n = L.n, unit = 94 / n, list = cells(i, a), edges = [];
+  return traceCells(cells(i, a), L.n, i, hint);
+}
+function finalSpot(list, n) {
+  const shape2 = traceCells(list, n, 0, true);
+  return '<g class="finalSpot"><g class="halo">' + shape2 + "</g>" + shape2 + "</g>";
+}
+function traceCells(list, n, i, hint) {
+  const unit = 94 / n, edges = [];
   for (let k of list) {
     const x = k % n, y = Math.floor(k / n);
     if (!list.includes(k - n)) edges.push([[x, y], [x + 1, y]]);
@@ -1913,25 +1942,13 @@ function tapLayers(d) {
   message("这里叠了 " + d.hits.length + " 片，已选 " + (pick + 1) + " 号，再点切换。");
   $("note").classList.add("stacked");
 }
-function drawLesson() {
-  if (level !== 0 || historyStack.length || pick !== 0 || drag || guide || finished || pinnedCompare || peek) return;
-  board.querySelector(".gridlines").insertAdjacentHTML("beforeend", outline(0, L.sols[0][0], true) + '<g class="travel" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.55"><path stroke="#fff" stroke-width="2.9" d="M14.75 83V46m-4 4 4-4 4 4"/><path stroke="#087e75" d="M14.75 83V46m-4 4 4-4 4 4"/></g>');
-}
-function teachTurn() {
-  const turn2 = level === 1 && !finished && state[0] === L.start[0] && state[1] === L.start[1];
-  $("rotate").classList.toggle("coach", turn2 && pick === 0);
-  for (const [i, b] of Array.from($("pieces").children).entries()) {
-    b.classList.toggle("coach", level === 1 && !finished && state[0] === 0 && state[1] === 1 && pick !== 1 && i === 1);
-  }
-}
 function paint() {
   const grid = composite();
   squares(board, grid);
-  if (!finished) board.insertAdjacentHTML("beforeend", '<svg class=gridlines viewBox="0 0 100 100">' + outline(pick, state[pick], false) + (guide ? outline(pick, guide.to, true) : "") + "</svg>");
+  if (!finished) board.insertAdjacentHTML("beforeend", '<svg class=gridlines viewBox="0 0 100 100">' + outline(pick, state[pick], false) + (guide ? finalSpot(cells(guide.i, guide.to), L.n) : "") + "</svg>");
   rulePaint();
   if (!finished) {
     if (pinnedCompare || peek) showDiff(grid);
-    drawLesson();
   } else gameMain.classList.remove("comparing");
 }
 function mini(i) {
@@ -1947,14 +1964,8 @@ function message(text, tip = false) {
 }
 function normal() {
   clearLayers();
-  let t = ["把青色横条向上拖两格，叠出紫色。", "选青色片，点一次「旋转」。", "让粉色花瓣和青色花茎在花心相遇。", "小鱼朝左游。别忘了给它点上眼睛。", "蘑菇帽上的斑点也要对齐。", "试试「翻面」，让仙人掌伸出两只手。", "先竖起长耳朵，再找眼睛和鼻子。", "两根果梗在顶端相连。", "小猫的眼睛和耳尖左右对称。", "从中间的身体开始，展开两对翅膀。"][level];
-  if (level === 1) {
-    if (state[0] === 0 && state[1] === 1) t = pick === 1 ? "把粉色片向左拖一格。" : "点下方粉色缩略图，换一片。";
-    else if (state[0] !== 12 || state[1] !== 1) t = "对照小图旋转或移动，卡住时点「提示」。";
-  }
-  if (level === 0 && !historyStack.length && pick !== 0) t = "点青色横条，向上拖两格。";
-  if (level === 0 && historyStack.length) t = "把大棋盘拼成和目标一模一样的图案。";
-  message(quickRule() || L.note || t);
+  const intro = level === 0 ? "选一片，拖动它，拼出右上角的图案。" : level === 1 ? "试试旋转色片，让形状和目标吻合。" : "选中任意色片，点提示查看它的落点。";
+  message(quickRule() || intro);
 }
 const legacyBoard = (a) => !!a && (a.legacyBoard === true || a.undoSpent === void 0);
 const undoB2 = /* @__PURE__ */ (() => {
@@ -2139,7 +2150,7 @@ const stepB = (() => {
     if (empty()) return options();
     popup("<h2>还剩 " + left() + " 步</h2><p>最少 " + L.min + " 步，本关多给 " + extra(level) + " 步。<br>已用 " + historyStack.length + " 步，已续 " + ads + " / 2 次。<br>免费撤销剩 " + undoB2.left() + " / " + undoB2.limit(level) + ' 次。</p><p>拖动、旋转或翻面成功各用 1 步。每次撤销返还 1 步。提示和对照不扣步。续步不补撤销次数。步数用完可以免费重来，或看 5 秒模拟广告加 3 步。</p><button class="primary" id="close">继续拼图</button>');
   };
-  $("trySteps").onclick = () => paused ? start(paused.level, paused) : start(3);
+  $("trySteps").onclick = () => paused ? start(paused.level, paused) : start(5);
   return {
     cap,
     begin,
@@ -2160,24 +2171,23 @@ function render() {
   undoB2.paint();
   $("flip").disabled = !L.flip;
   $("flip").title = L.flip ? "左右翻面" : "第 6 关解锁";
-  $("selected").textContent = "色片 " + (pick + 1) + " / " + state.length;
   Array.from($("pieces").children).forEach((b, i) => {
     b.setAttribute("aria-pressed", i === pick);
     b.innerHTML = "<small>" + (i + 1) + "</small>" + mini(i);
   });
   badges();
-  teachTurn();
+  landing.refresh();
   $("rotate").disabled = frozen(pick);
   if (frozen(pick)) $("flip").disabled = true;
   paint();
 }
 function select(i) {
   if (finished || drag) return;
+  if (i !== pick) guide = null;
   pick = i;
-  guide = null;
   normal();
   render();
-  if (frozen(i)) message("先在 ★ 叠出紫色，才能操作这片。");
+  if (!guide && frozen(i)) message("先在 ★ 叠出紫色，才能操作这片。");
 }
 function start(i, resume = null, day = null, retry = false) {
   var _a2, _b;
@@ -2215,13 +2225,14 @@ function start(i, resume = null, day = null, retry = false) {
   historyStack = [];
   drag = guide = null;
   finished = helpUsed = false;
-  pick = plan().i;
+  pick = state.findIndex((_, k) => !frozen(k));
   if (resume) {
     state = resume.state.slice();
     pick = resume.pick;
     historyStack = resume.history.slice();
     helpUsed = resume.helpUsed;
   }
+  landing.reset(resume);
   stepB.begin(resume);
   board.classList.remove("done");
   rail();
@@ -2254,7 +2265,7 @@ function commit(i, a, sound = "move") {
   if (sound === "move") shiftPair(i, a, before);
   state[i] = a;
   pick = i;
-  guide = null;
+  if ((guide == null ? void 0 : guide.i) !== i) guide = null;
   unfreeze();
   normal();
   if (!was && defrost) message("解冻成功！现在可以移动 " + (L.rule.ice + 1) + " 号了。");
@@ -2405,6 +2416,69 @@ function plan() {
   }
   return best[0];
 }
+const landing = /* @__PURE__ */ (() => {
+  let solution = -1, seen = /* @__PURE__ */ new Set();
+  function reset(r) {
+    const old = r == null ? void 0 : r.landing;
+    solution = Number.isInteger(old == null ? void 0 : old.solution) && L.sols[old.solution] ? old.solution : -1;
+    seen = new Set(solution >= 0 && Array.isArray(old.seen) ? old.seen.filter((i) => Number.isInteger(i) && i >= 0 && i < state.length) : []);
+    guide = (old == null ? void 0 : old.visible) && seen.has(pick) ? { i: pick, to: L.sols[solution][pick] } : null;
+  }
+  function choose() {
+    let best = Infinity, kept = -1, idx = 0;
+    L.sols.forEach((sol, i) => {
+      const cost = solutionSteps(sol).length;
+      const aligned = sol.filter((a, k) => a === state[k]).length;
+      if (cost < best || cost === best && aligned > kept) {
+        best = cost;
+        kept = aligned;
+        idx = i;
+      }
+    });
+    return idx;
+  }
+  function toggle() {
+    if (finished || drag || modal.open || gameMain.hidden) return;
+    if (guide) {
+      guide = null;
+      normal();
+      render();
+      return;
+    }
+    if (stepB.empty()) return stepB.options();
+    const again = seen.has(pick);
+    if (!again && !dayActive && level >= 2 && !mainTips.spend()) return;
+    if (solution < 0) solution = choose();
+    seen.add(pick);
+    guide = { i: pick, to: L.sols[solution][pick] };
+    clearLayers();
+    if (dayActive || level >= 2) helpUsed = true;
+    trial.logEvent("提示");
+    trial.logEvent(again ? "重看落点" : "首次查看落点");
+    render();
+  }
+  function label(b) {
+    const free = !!dayActive || level < 2, known = seen.has(pick);
+    const text = guide ? "收起落点" : known ? "免费重看" : free ? "免费提示" : "提示 " + b.left;
+    $("tipCount").textContent = text;
+    $("hint").title = guide ? "隐藏金色虚线" : known ? "免费重看本片最终位置" : free ? "免费查看选中色片的最终位置" : "看本片最终位置 · 本局首次查看消耗 1 次";
+    $("hint").setAttribute("aria-pressed", String(!!guide));
+    $("hint").setAttribute("aria-label", text + "，" + (pick + 1) + " 号色片");
+    $("selected").textContent = "已选 " + (pick + 1) + " 号 · " + (free ? "免费提示" : known || guide ? "余 " + b.left + " 次提示" : "点提示看落点");
+  }
+  function refresh() {
+    if (finished) guide = null;
+    if (guide && guide.i !== pick) guide = null;
+    gameMain.classList.toggle("spotting", !!guide);
+    for (const [i, b] of Array.from($("pieces").children).entries()) {
+      b.classList.toggle("seenSpot", seen.has(i));
+      b.title = seen.has(i) ? "已查看 · 可免费重看" : "选择 " + (i + 1) + " 号色片";
+    }
+    if (guide) message(pick + 1 + " 号 · " + (state[pick] === guide.to ? "已在最终位置" : frozen(pick) ? "金线标出最终位置，色片仍冻结" : "金色虚线是最终位置"), true);
+    mainTips.balance();
+  }
+  return { reset, toggle, label, refresh, snapshot: () => ({ solution, seen: [...seen], visible: !!guide }) };
+})();
 const mainTips = (() => {
   const key = "nature-main-hints-v1", daily = 5, bonus = 3;
   let cache, volatile = false;
@@ -2416,18 +2490,7 @@ const mainTips = (() => {
       volatile = true;
     }
     if ((cache == null ? void 0 : cache.day) !== day || !Number.isSafeInteger(cache.left) || cache.left < 0) cache = { day, left: daily };
-    if (dayActive) {
-      $("tipCount").textContent = "免费提示";
-      $("hint").title = "每日挑战不消耗主线次数";
-      return cache;
-    }
-    if (level < 2) {
-      $("tipCount").textContent = "免费提示";
-      $("hint").title = "前两关教学提示不消耗次数";
-      return cache;
-    }
-    $("tipCount").textContent = "提示 " + cache.left;
-    $("hint").title = "每天免费 5 次，剩余 " + cache.left + " 次。同一局面重复查看不扣次数。";
+    if (L && !gameMain.hidden) landing.label(cache);
     return cache;
   }
   function save2() {
@@ -2471,14 +2534,12 @@ const mainTips = (() => {
     });
   }
   function spend() {
-    const b = balance(), pos2 = JSON.stringify([level, !!L.rule, defrost, state]);
-    if (b.last === pos2) return true;
+    const b = balance();
     if (!b.left) {
       offer();
       return false;
     }
     trial.logEvent("消耗提示");
-    b.last = pos2;
     b.left--;
     save2();
     return true;
@@ -2494,21 +2555,7 @@ const mainTips = (() => {
   resetTimer();
   return { balance, spend };
 })();
-$("hint").onclick = () => {
-  if (finished || drag || modal.open || gameMain.hidden) return;
-  if (stepB.empty()) return stepB.options();
-  const next = plan();
-  if (!next || !dayActive && level >= 2 && !mainTips.spend()) return;
-  trial.logEvent("提示");
-  clearLayers();
-  guide = next;
-  pick = guide.i;
-  helpUsed = level >= 2;
-  let { kind, to } = guide, a = node(pick), b = node(pick, to), dx = b.x - a.x, dy = b.y - a.y;
-  let text = kind === "移动" ? (dx ? (dx > 0 ? "右移" : "左移") + Math.abs(dx) + "格" : "") + (dy ? (dy > 0 ? "下移" : "上移") + Math.abs(dy) + "格" : "") : "点「" + kind + "」一次";
-  message("第 " + (pick + 1) + " 片：" + text + "，对齐虚线。", true);
-  render();
-};
+$("hint").onclick = landing.toggle;
 function popup(html) {
   modal.innerHTML = html;
   modal.scrollTop = 0;
@@ -2600,7 +2647,7 @@ $("goal").onkeydown = (e) => {
 };
 $("help").onclick = () => {
   if (drag) return;
-  popup((lobby.hidden && (L == null ? void 0 : L.rule) ? "<h2>" + mechanic(L.rule) + "</h2>" + howRule(L.rule) : "") + "<h2>叠出目标图案</h2><p>拖动大棋盘里的色片，让每一格都和小图一样，包括空格。青色和粉色重合会变成带菱形的紫色，同色重合不会变色。</p><p>深色实线圈住当前色片。轻点重叠的格子，再点可切换色片。也能点缩略图选片，从选中区域或空白处拖动。一次拖动不论几格都算一步。</p><p>「旋转」顺时针转 90°，靠边时自动移入棋盘。第 6 关起可以左右翻面。金色虚线提示下一步。</p><h2>B2 组 · 步数挑战</h2><p>前三关和每日挑战不限步。主线第 4–10、11–20、21–27、28–30 关，在最少步数上分别多给 4、3、2、1 步。有效移动、旋转、翻面各算一步，联动只算一步。点剩余步数查看本局详情。</p><p>主线 4–10 关每局可免费撤销 3 次，11–27 关 2 次，28–30 关 1 次。每次退回 1 步。前三关和每日挑战不限撤销。重来会恢复撤销次数，续步、回主页和刷新不会恢复。</p><p>步数用完时，若还有撤销次数仍可退一步。也可免费重来、保存回主页，或看完 5 秒模拟广告增加 3 步。每局最多续两次，续玩保留次数。模拟广告不产生收入。</p><p>点「对照」边看边拼，也能长按小图临时查看。虚线格要补上，白叉要移开，圆点表示这一格需要的颜色。对照不消耗提示。</p><p>前两关教学提示不限次数。从第 3 关起，每天免费提示 5 次，用完可看 5 秒模拟广告再领 3 次。重复查看上次提示的局面不扣次数。每日零点重置，剩余次数不累加。</p><p>每关通关后自动收藏动态插画。解锁两张后，在主页封面左右滑动即可切换。最少步数得三星，多用一两步得两星，其余得一星。使用提示不扣星。</p><p>电脑也可按数字选片，方向键移动，R 旋转，F 翻面，Z 撤销，C 对照，H 提示。</p><button id=close class=primary>明白了</button>");
+  popup((lobby.hidden && (L == null ? void 0 : L.rule) ? "<h2>" + mechanic(L.rule) + "</h2>" + howRule(L.rule) : "") + "<h2>叠出目标图案</h2><p>拖动大棋盘里的色片，让每一格都和小图一样，包括空格。青色和粉色重合会变成带菱形的紫色，同色重合不会变色。</p><p>深色实线圈住当前色片。轻点重叠的格子，再点可切换色片。也能点缩略图选片，从选中区域或空白处拖动。一次拖动不论几格都算一步。</p><p>「旋转」顺时针转 90°，靠边时自动移入棋盘。第 6 关起可以左右翻面。</p><h2>选哪片，就看哪片</h2><p>点棋盘或下方缩略图选片，再点「提示」。金色虚线只显示这片最终的形状、方向和位置。点「收起落点」或换片即可隐藏。缩略图上的金星表示本局可免费重看。</p><h2>B2 组 · 步数挑战</h2><p>前三关和每日挑战不限步。主线第 4–10、11–20、21–27、28–30 关，在最少步数上分别多给 4、3、2、1 步。有效移动、旋转、翻面各算一步，联动只算一步。点剩余步数查看本局详情。</p><p>主线 4–10 关每局可免费撤销 3 次，11–27 关 2 次，28–30 关 1 次。每次退回 1 步。前三关和每日挑战不限撤销。重来会恢复撤销次数，续步、回主页和刷新不会恢复。</p><p>步数用完时，若还有撤销次数仍可退一步。也可免费重来、保存回主页，或看完 5 秒模拟广告增加 3 步。每局最多续两次，续玩保留次数。模拟广告不产生收入。</p><p>点「对照」边看边拼，也能长按小图临时查看。虚线格要补上，白叉要移开，圆点表示这一格需要的颜色。对照不消耗提示。</p><p>前两关教学提示不限次数。从第 3 关起，每天免费提示 5 次，用完可看 5 秒模拟广告再领 3 次。本局每片首次查看消耗 1 次，联动片也分别计次。重看、撤销和续玩不会重复扣。重来算新局。每日挑战免费。每日零点重置，剩余次数不累加。</p><p>每关通关后自动收藏动态插画。解锁两张后，在主页封面左右滑动即可切换。最少步数得三星，多用一两步得两星，其余得一星。使用提示不扣星。</p><p>电脑也可按数字选片，方向键移动，R 旋转，F 翻面，Z 撤销，C 对照，H 提示。</p><button id=close class=primary>明白了</button>");
 };
 const quietMotion = matchMedia("(prefers-reduced-motion: reduce)");
 let previousBest, wasComplete;
@@ -2790,7 +2837,7 @@ function remember() {
   var _a2;
   if (gameMain.hidden) return;
   if (dayActive) return dayClub.save();
-  paused = finished ? null : { ...stepB.snapshot(), level, state: state.slice(), pick, history: historyStack.slice(), helpUsed, cuts: (_a2 = L.rule) == null ? void 0 : _a2.cuts, mechanism: !!L.rule, thawed: defrost };
+  paused = finished ? null : { landing: landing.snapshot(), ...stepB.snapshot(), level, state: state.slice(), pick, history: historyStack.slice(), helpUsed, cuts: (_a2 = L.rule) == null ? void 0 : _a2.cuts, mechanism: !!L.rule, thawed: defrost };
   try {
     if (paused) localStorage.setItem(slot, JSON.stringify(paused));
     else localStorage.removeItem(slot);
@@ -2819,7 +2866,7 @@ function home() {
   $("stepResume").hidden = !paused;
   if (paused) {
     const remaining = stepB.cap(idx, games[idx]) + (paused.stepAds || 0) * 3 - paused.history.length;
-    $("stepResume").textContent = "B2 · " + (idx < 3 ? "前三关不限步和撤销" : legacyBoard(paused) ? "旧存档 · 本局不限步和撤销" : (remaining > 0 ? "剩 " + remaining + " 步" : "步数用完") + " · 可撤销 " + (undoB2.limit(idx) - paused.undoSpent) + " 次 · 已续 " + paused.stepAds + "/2");
+    $("stepResume").textContent = "自选 · " + (idx < 3 ? "前三关不限步和撤销" : legacyBoard(paused) ? "旧存档 · 本局不限步和撤销" : (remaining > 0 ? "剩 " + remaining + " 步" : "步数用完") + " · 可撤销 " + (undoB2.limit(idx) - paused.undoSpent) + " 次 · 已续 " + paused.stepAds + "/2");
   }
   $("play").onclick = () => paused ? start(paused.level, paused) : first < 0 ? menu() : start(first);
   $("levels").querySelector("small").textContent = completed + "/30";
@@ -3376,6 +3423,10 @@ for (const btn of document.querySelectorAll(".settingsBtn")) {
     }
   }
   function saveLab() {
+    if (j >= 0 && run) {
+      run.chosen = selected;
+      run.showSpot = !!hint;
+    }
     try {
       localStorage.setItem(key, JSON.stringify(db));
     } catch {
@@ -3515,6 +3566,9 @@ for (const btn of document.querySelectorAll(".settingsBtn")) {
     selected = 0;
     preview = gesture = hint = null;
     run = !reset && db.runs[j] || { a: clone(T[5]), history: [], bonus: 0, thawed: false, help: false };
+    run.spots ?? (run.spots = []);
+    selected = run.a[run.chosen] ? run.chosen : 0;
+    hint = run.showSpot && run.spots.includes(selected) ? { i: selected } : null;
     db.runs[j] = run;
     saveLab();
     $l("Title").textContent = T[0];
@@ -3529,7 +3583,7 @@ for (const btn of document.querySelectorAll(".settingsBtn")) {
     window.scrollTo(0, 0);
   }
   function rules() {
-    popup("<h2>" + T[0] + "</h2><p>" + T[3] + "</p><p>点击下方缩略图选片。在棋盘拖动，或按方向键移动。用 Q / R 左右旋转，Z 撤销，H 提示。每次拖动或旋转算一步。</p><button id=close class=primary>继续实验</button>");
+    popup("<h2>" + T[0] + "</h2><p>" + T[3] + "</p><p>点击下方缩略图选片。在棋盘拖动，或按方向键移动。用 Q / R 左右旋转，Z 撤销，H 提示。每次拖动或旋转算一步。点提示只看所选色片的最终位置。带金星的色片本局可免费重看。</p><button id=close class=primary>继续实验</button>");
   }
   function symbol(i) {
     if (locked(i)) return "❄ 冻结";
@@ -3553,10 +3607,7 @@ for (const btn of document.querySelectorAll(".settingsBtn")) {
       if (anchor(i)) boxes[v[1] * 7 + v[0]].innerHTML = "<b class=pivot>◎</b>";
     });
     if (locked(2)) boxes[24].innerHTML = "<b class=pivot>★</b>";
-    if (hint && !preview) {
-      const to = action(a, hint.i, hint.dx, hint.dy, hint.r);
-      coords(T[4][hint.i], to[hint.i]).forEach((k) => boxes[k].classList.add("aim"));
-    }
+    if (hint && !done()) field.insertAdjacentHTML("beforeend", '<svg class="gridlines" viewBox="0 0 100 100">' + finalSpot(coords(T[4][hint.i], T[6][hint.i]), 7) + "</svg>");
   }
   function status(t = "") {
     const lines = j === 0 ? ["移 1 带 2 同向走，先给 2 号留出空间。", "移 2 带 3 同向走，1 号不动。", "3 号可以单独移动。"] : j === 4 ? ["转 1 带 2 同向转。", "转 2 带 3 反向转。", "转 3 带 4 同向转。", "4 号只转自己。"] : null;
@@ -3568,19 +3619,22 @@ for (const btn of document.querySelectorAll(".settingsBtn")) {
     $l("Counter").textContent = "已走 " + run.history.length + " 步" + (j === 5 ? " · 剩 " + left() + " 步" : "");
     $l("Undo").disabled = !run.history.length;
     $l("Left").disabled = $l("Right").disabled = locked(selected);
-    $l("Tips").textContent = "提示 " + db.tips;
+    $l("Tips").textContent = hint ? "收起落点" : run.spots.includes(selected) ? "免费重看" : "提示 " + db.tips;
+    $l("Hint").setAttribute("aria-pressed", String(!!hint));
+    $l("Line").classList.toggle("spotting", !!hint);
     Array.from($l("Tray").children).forEach((b, i) => {
       b.setAttribute("aria-pressed", selected === i);
+      b.classList.toggle("seenSpot", run.spots.includes(i));
       b.innerHTML = "<small>" + (i + 1) + "</small>" + thumb(i) + "<span>" + symbol(i) + "</span>";
     });
-    status(t);
+    status(t || (hint ? selected + 1 + " 号 · " + (same(run.a[selected], T[6][selected]) ? "已在最终位置" : "金色虚线是最终位置") : ""));
   }
   function choose(i) {
     if (gesture || done()) return;
-    if (hint && selected === i) return status(hint.text);
+    if (i !== selected) hint = null;
     selected = i;
-    hint = null;
     draw();
+    saveLab();
   }
   function commitLab(next, rot = false, auto = false) {
     if (done() || gesture) return;
@@ -3589,7 +3643,7 @@ for (const btn of document.querySelectorAll(".settingsBtn")) {
     trial.logEvent("操作");
     run.history.push({ a: run.a, thawed: run.thawed, selected });
     run.a = next;
-    hint = null;
+    if ((hint == null ? void 0 : hint.i) !== selected || done()) hint = null;
     const opened = locked(2) && melted(next);
     if (opened) run.thawed = true;
     effect(rot ? "rotate" : "move");
@@ -3624,7 +3678,7 @@ for (const btn of document.querySelectorAll(".settingsBtn")) {
     run.a = old.a;
     run.thawed = old.thawed;
     selected = old.selected;
-    hint = null;
+    if ((hint == null ? void 0 : hint.i) !== selected) hint = null;
     draw();
     saveLab();
   }
@@ -3656,22 +3710,28 @@ for (const btn of document.querySelectorAll(".settingsBtn")) {
     modal.querySelectorAll("[data-gift]").forEach((b) => b.onclick = () => grant(b.dataset.gift));
   }
   function tips() {
-    if (gesture || done()) return;
+    if (gesture || done() || modal.open) return;
     daily();
+    if (hint) {
+      hint = null;
+      saveLab();
+      draw();
+      return;
+    }
     if (j === 5 && left() <= 0) return limit();
-    if (hint) return status(hint.text);
-    if (!db.tips) return rewards();
-    const a = advise();
-    if (!a) return;
+    const again = run.spots.includes(selected);
+    if (!again) {
+      if (!db.tips) return rewards();
+      db.tips--;
+      run.spots.push(selected);
+      trial.logEvent("消耗提示");
+    }
     trial.logEvent("提示");
-    hint = a;
-    selected = a.i;
+    trial.logEvent(again ? "重看落点" : "首次查看落点");
+    hint = { i: selected };
     run.help = true;
-    db.tips--;
     saveLab();
-    const dir = (a.dx ? (a.dx > 0 ? "右" : "左") + Math.abs(a.dx) + "格" : "") + (a.dy ? (a.dy > 0 ? "下" : "上") + Math.abs(a.dy) + "格" : "");
-    hint.text = a.i + 1 + " 号" + (a.r ? (a.r === 1 ? "右转" : "左转") + "一次" : dir) + "，对齐金色虚线。";
-    draw(hint.text);
+    draw();
   }
   function autoPlace() {
     const old = run.a, thaw = run.thawed;
@@ -4120,7 +4180,7 @@ const dayClub = (() => {
   }
   function save2() {
     if (finished) book.pending = null;
-    else book.pending = { day: dayActive.day, index: level, state: state.slice(), pick, history: historyStack.slice(), helpUsed, thawed: defrost };
+    else book.pending = { landing: landing.snapshot(), day: dayActive.day, index: level, state: state.slice(), pick, history: historyStack.slice(), helpUsed, thawed: defrost };
     write();
   }
   function finish() {
@@ -4357,7 +4417,7 @@ const sharing = /* @__PURE__ */ (() => {
     }
   }
   function ask(back) {
-    popup('<small style="color:#23776b">每日叠片　/　备用试玩</small><h2 style="margin-top:10px">一起打磨下一关？</h2><p>本页独立存档。你可以只玩游戏。若愿意帮忙，我们会从现在起按天发送关卡、游玩时长、操作和通关次数、提示、撤销使用与耗尽、续步和模拟广告计数。用随机浏览器编号识别回访，不发送姓名、联系方式或存档。</p><p style="font-size:13px">经你同意后，数据会发往原站，汇总仅供站主改进游戏。连接失败不影响游玩。可在主页「我的统计」停止分享，已传记录保留在项目数据库。试玩至北京时间 ' + date(endAt - 1) + ' 当日结束。</p><button class="primary" id="agreePlay">同意分享并继续</button><button class="wide" id="justPlay">只玩游戏</button>');
+    popup('<small style="color:#23776b">每日叠片　/　备用试玩</small><h2 style="margin-top:10px">一起打磨下一关？</h2><p>本页独立存档。你可以只玩游戏。若愿意帮忙，我们会从现在起按天发送关卡、游玩时长、操作和通关次数、提示的首次查看、重看和消耗、撤销使用与耗尽、续步和模拟广告计数。用随机浏览器编号识别回访，不发送姓名、联系方式或存档。</p><p style="font-size:13px">经你同意后，数据会发往原站，汇总仅供站主改进游戏。连接失败不影响游玩。可在主页「我的统计」停止分享，已传记录保留在项目数据库。试玩至北京时间 ' + date(endAt - 1) + ' 当日结束。</p><button class="primary" id="agreePlay">同意分享并继续</button><button class="wide" id="justPlay">只玩游戏</button>');
     const done = () => back ? back() : modal.close();
     $("justPlay").onclick = () => {
       stop();
@@ -4468,6 +4528,7 @@ const trial = (() => {
     const b = bucket();
     b[action] = (b[action] || 0) + n;
     sharing.add(where.id, action, n);
+    if (action === "消耗提示") sharing.add(where.id, "落点消耗提示", n);
     b.lastAction = action;
     log[dayKey()].recent = where.id;
     save2();
@@ -4571,16 +4632,16 @@ const trial = (() => {
       ["步数耗尽后放弃本局", dropped, stuck]
     ].map(([title, n, d]) => "<div><span>" + title + "</span><small>" + fraction(n, d) + " 局</small><b>" + rate(n, d) + "</b></div>").join("") + '</div><small class="stepSmall">续玩沿用同一局。重来或另开主线才算放弃，回主页保留进度。</small>' + (undoRows.length ? '<details class="undoDetail"><summary>分关查看撤销情况</summary><div class="levelStats"><table><thead><tr><th>关卡</th><th>开局</th><th>使用次数</th><th>用完局</th><th>用完后看</th></tr></thead><tbody>' + undoRows.map((v) => "<tr><td>" + label(v.name.replace(/^主线 /, "")) + "</td><td>" + v.限撤开局 + "</td><td>" + fraction(v.使用撤销次数, v.发放撤销次数) + "</td><td>" + v.撤销耗尽局数 + "</td><td>" + v.撤销耗尽后完播局数 + "</td></tr>").join("") + "</tbody></table></div></details>" : "");
     const trialPanel = '<h3>步数挑战 <small>主线 04–30 · B2 组</small></h3><div class="adFunnel stepStrip">' + pill("进入", entered) + pill("通关率", rate(won, entered)) + pill("耗尽次数", emptyCount) + pill("续后通关", total("续步后通关")) + '</div><small class="stepSmall">耗尽时　撤销 ' + total("耗尽撤销") + "　重来 " + total("耗尽重来") + "　离开 " + exits + "（" + rate(exits, exits + paid + total("耗尽重来") + total("耗尽撤销")) + "）<br>压线通关 " + total("压线通关") + " 次　每次进入平均看完 " + (entered ? (paid / entered).toFixed(2) : "—") + " 次续步广告</small><h3>续步模拟广告 <small>累计奖励 " + total("奖励步数") + ' 步</small></h3><div class="adFunnel">' + pill("出现", views) + pill("主动选", watches) + pill("看完", paid) + pill("完播率", rate(paid, watches)) + '</div><small class="stepSmall">选择率 ' + rate(watches, views) + "　拒绝 " + total("续步拒绝") + "　中途退出 " + total("续步中途退出") + "</small>" + (limited.length ? '<h3>限步关卡明细 <small>次数</small></h3><div class="levelStats"><table><thead><tr><th>关卡</th><th>进入</th><th>耗尽</th><th>续步</th><th>通关</th><th>续后过关</th></tr></thead><tbody>' + limited.map((v) => "<tr><td>" + label(v.name.replace(/^主线 /, "")) + "</td><td>" + (v.限步开局 + v.限步续玩) + "</td><td>" + v.步数耗尽 + "</td><td>" + v.续步看完 + "</td><td>" + v.限步通关 + "</td><td>" + v.续步后通关 + "</td></tr>").join("") + "</tbody></table></div>" : "");
-    popup('<section id="trialReport"><div class="row"><h2>我的统计 · B2</h2><button id="close" aria-label="关闭统计">×</button></div><small class="localOnly">' + (memory ? "存储不可用 · 当前页面有效" : enabled ? sharing.label() : "已暂停统计 · 保留历史记录") + '</small><div class="tabs">' + [1, 7, 30].map((n) => '<button data-range="' + n + '" aria-pressed="' + (span === n) + '">' + (n === 1 ? "今天" : "近 " + n + " 天") + "</button>").join("") + "</div>" + undoPanel + trialPanel + '<h3>全部玩法</h3><div class="metrics">' + pill("游玩时长", duration(total("ms"))) + pill("活跃天数", days.length + " 天") + pill("新开局 / 续玩", total("开局") + " / " + total("续玩")) + pill("通关次数", total("通关")) + '</div><div class="row statLine">提示 ' + total("提示") + "　对照 " + total("对照") + "　撤销 " + total("撤销") + "　重来 " + total("重来") + "</div>" + (span === 1 ? "" : '<h3>最近 7 天游玩时长</h3><div class="playBars">' + chart.map(({ d, ms }) => "<div><small>" + (!ms ? "—" : ms < 6e4 ? Math.floor(ms / 1e3) + "秒" : Math.floor(ms / 6e4) + "分") + '</small><i style="height:' + Math.max(2, ms * 38 / peak) + 'px"></i><small>' + d.slice(5).replace("-", "/") + "</small></div>").join("") + "</div><small>所选期内首玩次日 · " + back + "</small>") + '<h3>提示模拟广告 <small>仅主线，无真实收益</small></h3><div class="adFunnel">' + pill("出现", expo) + pill("主动选", choose) + pill("看完", complete) + pill("选择率", expo ? Math.round(choose / expo * 100) + "%" : "—") + "</div><h3>关卡明细 <small>进入含续玩</small></h3>" + recent + (rows.length ? '<div class="levelStats"><table><thead><tr><th>模式与关卡</th><th>进入</th><th>通关</th><th>提示</th><th>时间</th></tr></thead><tbody>' + rows.map((v) => "<tr><td>" + label(v.name) + "</td><td>" + (v.开局 + v.续玩) + "</td><td>" + v.通关 + "</td><td>" + v.提示 + "</td><td>" + Math.floor(v.ms / 6e4) + ":" + pad(Math.floor(v.ms / 1e3) % 60) + "</td></tr>").join("") + "</tbody></table></div>" : '<div class="statsEmpty">还没有记录。去拼一关，再回来看看吧。</div>') + '<details><summary>统计口径与隐私</summary><p>本机显示最近 30 天。分享开启后，站主可见按北京时间汇总的后续计数。免费撤销面板按限步主线开局日归组，使用率和耗尽率分别指使用过撤销、用完撤销的局数占开局数的比例。用完后看只计耗尽撤销后看完续步广告的局，每局最多计一次。续步通关以领过续步的局为分母。放弃指曾耗尽步数且未通关便重来或另开主线，分母是曾耗尽步数的局，包含还可续玩的局。暂停或清空统计会停止跟踪当前局，恢复后新局重新统计。以下步数挑战面板按事件发生日统计。限步进入含重来与续玩，通关率为通关次数除以进入次数。耗尽按步数归零且未通关的次数计。耗尽离开只计零步时回主页或切关，之后可以续玩。离开占比以零步时选择续步成功、撤销、重来或离开的总次数为分母。离开页面不推测为放弃。续后通关指本局领过续步且通关，压线指最后一步刚好通关。重新打开续步选项会再次计为展示。完播率按看完次数除以主动选择次数计算，跨日观看可能分属不同日期。所有广告均为模拟，无收益。本页按当前设备、浏览器和游戏地址统计，不代表多位玩家。游玩时间从进关到结束或离开，含局内弹窗用时，切到后台及连续无操作超过 60 秒的部分不计。看提示和对照按实际显示次数计算，可能包含免费或重复查看。次日回访按所选时间内第一个游玩日的次日是否玩过判断。实验室直接领取的奖励单列在导出文件里。导出包含全部保留日期。</p></details><button id="exportStats" class="primary">导出本机记录 · JSON</button><div class="row manageStats"><button id="toggleStats">' + (enabled ? "暂停统计" : "开启统计") + '</button><button id="clearStats">清空本机统计</button></div>' + (enabled ? '<button class="wide" id="changeSharing">' + (sharing.active() ? "停止分享并清除待传记录" : "自愿分享后续统计") + "</button>" : "") + "</section>");
+    popup('<section id="trialReport"><div class="row"><h2>我的统计 · 自选落点</h2><button id="close" aria-label="关闭统计">×</button></div><small class="localOnly">' + (memory ? "存储不可用 · 当前页面有效" : enabled ? sharing.label() : "已暂停统计 · 保留历史记录") + '</small><div class="tabs">' + [1, 7, 30].map((n) => '<button data-range="' + n + '" aria-pressed="' + (span === n) + '">' + (n === 1 ? "今天" : "近 " + n + " 天") + "</button>").join("") + "</div>" + undoPanel + trialPanel + '<h3>全部玩法</h3><div class="metrics">' + pill("游玩时长", duration(total("ms"))) + pill("活跃天数", days.length + " 天") + pill("新开局 / 续玩", total("开局") + " / " + total("续玩")) + pill("通关次数", total("通关")) + '</div><div class="row statLine">新查看 ' + total("首次查看落点") + "　免费重看 " + total("重看落点") + "　消耗提示 " + total("消耗提示") + '</div><div class="row statLine">提示 ' + total("提示") + "　对照 " + total("对照") + "　撤销 " + total("撤销") + "　重来 " + total("重来") + "</div>" + (span === 1 ? "" : '<h3>最近 7 天游玩时长</h3><div class="playBars">' + chart.map(({ d, ms }) => "<div><small>" + (!ms ? "—" : ms < 6e4 ? Math.floor(ms / 1e3) + "秒" : Math.floor(ms / 6e4) + "分") + '</small><i style="height:' + Math.max(2, ms * 38 / peak) + 'px"></i><small>' + d.slice(5).replace("-", "/") + "</small></div>").join("") + "</div><small>所选期内首玩次日 · " + back + "</small>") + '<h3>提示模拟广告 <small>仅主线，无真实收益</small></h3><div class="adFunnel">' + pill("出现", expo) + pill("主动选", choose) + pill("看完", complete) + pill("选择率", expo ? Math.round(choose / expo * 100) + "%" : "—") + "</div><h3>关卡明细 <small>进入含续玩</small></h3>" + recent + (rows.length ? '<div class="levelStats"><table><thead><tr><th>模式与关卡</th><th>进入</th><th>通关</th><th>提示</th><th>时间</th></tr></thead><tbody>' + rows.map((v) => "<tr><td>" + label(v.name) + "</td><td>" + (v.开局 + v.续玩) + "</td><td>" + v.通关 + "</td><td>" + v.提示 + "</td><td>" + Math.floor(v.ms / 6e4) + ":" + pad(Math.floor(v.ms / 1e3) % 60) + "</td></tr>").join("") + "</tbody></table></div>" : '<div class="statsEmpty">还没有记录。去拼一关，再回来看看吧。</div>') + '<details><summary>统计口径与隐私</summary><p>本机显示最近 30 天。分享开启后，站主可见按北京时间汇总的后续计数。免费撤销面板按限步主线开局日归组，使用率和耗尽率分别指使用过撤销、用完撤销的局数占开局数的比例。用完后看只计耗尽撤销后看完续步广告的局，每局最多计一次。续步通关以领过续步的局为分母。放弃指曾耗尽步数且未通关便重来或另开主线，分母是曾耗尽步数的局，包含还可续玩的局。暂停或清空统计会停止跟踪当前局，恢复后新局重新统计。以下步数挑战面板按事件发生日统计。限步进入含重来与续玩，通关率为通关次数除以进入次数。耗尽按步数归零且未通关的次数计。耗尽离开只计零步时回主页或切关，之后可以续玩。离开占比以零步时选择续步成功、撤销、重来或离开的总次数为分母。离开页面不推测为放弃。续后通关指本局领过续步且通关，压线指最后一步刚好通关。重新打开续步选项会再次计为展示。完播率按看完次数除以主动选择次数计算，跨日观看可能分属不同日期。所有广告均为模拟，无收益。本页按当前设备、浏览器和游戏地址统计，不代表多位玩家。游玩时间从进关到结束或离开，含局内弹窗用时，切到后台及连续无操作超过 60 秒的部分不计。看提示和对照按实际显示次数计算，可能包含免费或重复查看。次日回访按所选时间内第一个游玩日的次日是否玩过判断。实验室直接领取的奖励单列在导出文件里。导出包含全部保留日期。</p></details><button id="exportStats" class="primary">导出本机记录 · JSON</button><div class="row manageStats"><button id="toggleStats">' + (enabled ? "暂停统计" : "开启统计") + '</button><button id="clearStats">清空本机统计</button></div>' + (enabled ? '<button class="wide" id="changeSharing">' + (sharing.active() ? "停止分享并清除待传记录" : "自愿分享后续统计") + "</button>" : "") + "</section>");
     modal.querySelectorAll("[data-range]").forEach((b) => b.onclick = () => {
       span = +b.dataset.range;
       report();
     });
     $("exportStats").onclick = () => {
-      const data = { version: 3, group: "B2", undoRule: "4–10 关 3 次，11–27 关 2 次，28–30 关 1 次。按开局日归组，续玩不重复计局。", stepRule: "主线 4–10 +4，11–20 +3，21–27 +2，28–30 +1。每局最多续两次，每次 +3。", exportDay: dayKey(), scope: "本机浏览器 · 最近30天 · ms为前台游玩毫秒 · 仅模拟广告", days: log };
+      const data = { version: 3, group: "B2-自选落点", undoRule: "4–10 关 3 次，11–27 关 2 次，28–30 关 1 次。按开局日归组，续玩不重复计局。", stepRule: "主线 4–10 +4，11–20 +3，21–27 +2，28–30 +1。每局最多续两次，每次 +3。", exportDay: dayKey(), scope: "本机浏览器 · 最近30天 · ms为前台游玩毫秒 · 仅模拟广告", days: log };
       const a = document.createElement("a"), src = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: "application/json" }));
       a.href = src;
-      a.download = "每日叠片-B2试玩统计-" + dayKey() + ".json";
+      a.download = "每日叠片-自选落点试玩统计-" + dayKey() + ".json";
       document.body.append(a);
       a.click();
       a.remove();
